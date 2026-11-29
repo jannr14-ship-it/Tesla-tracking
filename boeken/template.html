@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Boeken Top 10</title>
+<style>
+:root{
+  --bg:#f6f2ea; --card:#fffdf8; --ink:#1d1a16; --muted:#6c645a; --line:#e4ddd0;
+  --accent:#b4441f; --chip:#efe8db; --good:#2f7d4f; --mid:#b07a12; --low:#a33a2a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14110f; --card:#1f1b18; --ink:#f1ebe2; --muted:#a99f92; --line:#332d28;
+    --accent:#f08a5d; --chip:#2b2622; --good:#5cc489; --mid:#e3b04b; --low:#ef7a66;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14110f; --card:#1f1b18; --ink:#f1ebe2; --muted:#a99f92; --line:#332d28;
+  --accent:#f08a5d; --chip:#2b2622; --good:#5cc489; --mid:#e3b04b; --low:#ef7a66;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);
+  padding:calc(12px + env(safe-area-inset-top)) 16px 0;border-bottom:1px solid var(--line)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:26px;margin:0 0 2px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.tabs{display:flex;gap:4px}
+.tab{flex:1;appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;
+  padding:10px 0 12px;border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding:12px 16px 32px}
+.meta{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.book{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.cover{position:relative;width:96px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;
+  background:var(--chip);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:8px;
+  font-family:Georgia,serif;font-size:12px;line-height:1.2;color:#fff;text-align:center}
+.rank{position:absolute;left:0;top:0;background:var(--accent);color:#fff;font-weight:800;
+  font-size:14px;min-width:28px;padding:3px 6px;border-bottom-right-radius:8px;text-align:center}
+.body{min-width:0}
+.top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.title{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.author{color:var(--muted);font-size:14px;margin:2px 0 6px}
+.score{flex:none;appearance:none;border:0;cursor:pointer;font:inherit;text-align:center;
+  border-radius:10px;padding:4px 7px;min-width:46px;background:var(--chip);color:var(--muted)}
+.score b{display:block;font-size:18px;line-height:1.1;color:var(--ink)}
+.score small{font-size:10px;display:block}
+.score.good b{color:var(--good)} .score.mid b{color:var(--mid)} .score.low b{color:var(--low)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.tag.new{background:var(--accent);color:#fff}
+.sum{font-size:14px;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.book.open .sum{-webkit-line-clamp:unset;display:block}
+.more{appearance:none;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:4px 0;cursor:pointer}
+.detail{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.book.open .detail{display:block}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.links a{font-size:12px;text-decoration:none;color:var(--ink);background:var(--chip);
+  border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.links a:active{opacity:.6}
+footer{color:var(--muted);font-size:12px;max-width:720px;margin:0 auto;padding:0 16px 32px}
+footer p{margin:0 0 8px}
+@media (max-width:360px){.book{grid-template-columns:76px 1fr}.cover{width:76px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Boeken Top 10</h1>
+  <p class="sub" id="updated"></p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-list="nl" aria-selected="true">🇳🇱 Nederland</button>
+    <button class="tab" role="tab" data-list="world" aria-selected="false">🌍 Wereldwijd</button>
+  </div>
+</header>
+<main id="main"></main>
+<footer>
+  <p><b>Cijfer:</b> gemiddelde lezersbeoordeling (omgerekend naar /10) van Google Books en Open Library, gewogen naar aantal stemmen. Wordt live opgehaald als je online bent en een dag bewaard. Bij nieuwe titels zijn er vaak nog weinig stemmen; tik op het cijfer voor de details, of open Goodreads/Hebban voor meer recensies.</p>
+  <p><b>Bronnen:</b> Nederland = De Bestseller 60 (CPNB), Wereldwijd = Publishers Weekly-bestsellerlijst fictie (VS). Er bestaat geen officiële wereldwijde lijst; de Amerikaanse lijst is de meest gevolgde.</p>
+</footer>
+<script>
+const DATA = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const enc = encodeURIComponent;
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let current = store.get("bk-tab") || "nl";
+
+$("#updated").textContent = "Bijgewerkt " + new Date(DATA.updated).toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
+
+function links(b, list){
+  const q = enc(b.t + " " + b.a);
+  const L = [["Goodreads", "https://www.goodreads.com/search?q=" + enc(b.isbn || b.t + " " + b.a)]];
+  if (list === "nl"){
+    L.push(["Hebban", "https://www.hebban.nl/zoeken?q=" + q]);
+    L.push(["Bol-reviews", "https://www.bol.com/nl/nl/s/?searchtext=" + enc(b.isbn || b.t)]);
+    L.push(["Recensies in de pers", "https://www.google.com/search?q=" + enc('"' + b.t + '" ' + b.a + " recensie")]);
+  } else {
+    L.push(["Kirkus", "https://www.kirkusreviews.com/search/books/?q=" + q]);
+    L.push(["Hebban", "https://www.hebban.nl/zoeken?q=" + q]);
+    L.push(["Recensies in de pers", "https://www.google.com/search?q=" + enc('"' + b.t + '" ' + b.a + " book review")]);
+  }
+  if (b.isbn) L.push(["Google Books", "https://books.google.com/books?vid=ISBN" + b.isbn]);
+  return L.map(([n,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("");
+}
+
+function placeholder(b){
+  let h = 0; for (const c of b.t) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `<div class="ph" style="background:linear-gradient(160deg,hsl(${h} 45% 38%),hsl(${(h+40)%360} 50% 22%))"><span>${esc(b.t)}</span><small style="opacity:.8;margin-top:6px">${esc(b.a)}</small></div>`;
+}
+
+function render(){
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.list === current));
+  const L = DATA[current];
+  $("#main").innerHTML = `<p class="meta">${esc(L.bron)} · ${esc(L.week)}</p>` + L.items.map((b,i) => {
+    const tags = [b.genre, b.pub, b.price].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join("")
+      + (b.new ? `<span class="tag new">Nieuw</span>` : "")
+      + (b.move === "up" ? `<span class="tag">▲ gestegen</span>` : b.move === "down" ? `<span class="tag">▼ gedaald</span>` : "");
+    return `<article class="book" id="b-${current}-${i}">
+      <div class="cover">${b.img ? `<img src="${b.img}" alt="Cover van ${esc(b.t)}">` : placeholder(b)}<span class="rank">${b.r}</span></div>
+      <div class="body">
+        <div class="top">
+          <div><h2 class="title">${esc(b.t)}</h2><div class="author">${esc(b.a)}</div></div>
+          <button class="score" data-i="${i}" aria-label="Cijfer"><b>…</b><small>/10</small></button>
+        </div>
+        <div class="tags">${tags}</div>
+        <p class="sum">${esc(b.b || "Nog geen samenvatting beschikbaar.")}</p>
+        <button class="more" data-i="${i}">Meer ▾</button>
+        <div class="detail"></div>
+        <div class="links">${links(b, current)}</div>
+      </div>
+    </article>`;
+  }).join("");
+  L.items.forEach((b,i) => enrich(b, i, current));
+}
+
+// ---- live beoordelingen en aanvullingen ----
+async function fetchJSON(u){
+  const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json();
+}
+async function lookup(b){
+  const key = "bk2-" + (b.isbn || b.t);
+  const hit = store.get(key);
+  if (hit && Date.now() - hit.at < 864e5) return hit;
+  const res = {at: Date.now(), src: []};
+  const q = b.isbn ? "isbn:" + b.isbn : "intitle:" + b.t + "+inauthor:" + b.a;
+  const tasks = [
+    fetchJSON("https://www.googleapis.com/books/v1/volumes?q=" + enc(q) + "&maxResults=1").then(d => {
+      const v = d.items && d.items[0] && d.items[0].volumeInfo; if (!v) return;
+      if (v.averageRating) res.src.push({n:"Google Books", avg:v.averageRating, c:v.ratingsCount || 1});
+      if (v.imageLinks) res.thumb = (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail || "").replace("http:", "https:");
+      if (v.description) res.desc = v.description.replace(/<[^>]+>/g, " ");
+      if (v.pageCount) res.pages = v.pageCount;
+    }).catch(()=>{}),
+    fetchJSON("https://openlibrary.org/search.json?" + (b.isbn ? "isbn=" + b.isbn : "title=" + enc(b.t) + "&author=" + enc(b.a)) + "&limit=1&fields=ratings_average,ratings_count,cover_i").then(d => {
+      const x = d.docs && d.docs[0]; if (!x) return;
+      if (x.ratings_count) res.src.push({n:"Open Library", avg:x.ratings_average, c:x.ratings_count});
+      if (x.cover_i && !res.thumb) res.thumb = "https://covers.openlibrary.org/b/id/" + x.cover_i + "-M.jpg";
+    }).catch(()=>{})
+  ];
+  await Promise.all(tasks);
+  if (res.src.length || res.thumb || res.desc) store.set(key, res);
+  return res;
+}
+
+async function enrich(b, i, list){
+  const res = navigator.onLine === false ? (store.get("bk2-" + (b.isbn || b.t)) || {src:[]}) : await lookup(b);
+  if (list !== current) return;
+  const card = $(`#b-${list}-${i}`); if (!card) return;
+  const s = card.querySelector(".score");
+  const tot = res.src.reduce((a,x) => a + x.c, 0);
+  if (tot){
+    const v = res.src.reduce((a,x) => a + x.avg * x.c, 0) / tot * 2;
+    s.querySelector("b").textContent = v.toFixed(1).replace(".", ",");
+    s.querySelector("small").textContent = tot + (tot === 1 ? " stem" : " stemmen");
+    s.classList.add(v >= 7.5 ? "good" : v >= 6 ? "mid" : "low");
+  } else {
+    s.querySelector("b").textContent = "–";
+    s.querySelector("small").textContent = "nog geen";
+  }
+  s.dataset.info = tot
+    ? res.src.map(x => `${x.n}: ${(x.avg*2).toFixed(1).replace(".", ",")}/10 (${x.c} stemmen)`).join("\n")
+    : "Nog geen lezersbeoordelingen gevonden" + (navigator.onLine === false ? " (offline)." : ".") + " Bekijk Goodreads of Hebban voor recensies.";
+  if (!b.img && res.thumb){
+    const c = card.querySelector(".cover");
+    const img = new Image(); img.alt = "Cover van " + b.t;
+    img.onload = () => { c.querySelector(".ph")?.remove(); c.prepend(img); };
+    img.src = res.thumb;
+  }
+  const extra = [];
+  if (res.pages) extra.push(res.pages + " pagina's");
+  if (b.isbn) extra.push("ISBN " + b.isbn);
+  if (b.date) extra.push("verschenen " + b.date);
+  let html = extra.length ? `<p style="margin:6px 0">${esc(extra.join(" · "))}</p>` : "";
+  if (res.desc && (!b.b || res.desc.length > b.b.length + 80))
+    html += `<p style="margin:6px 0"><i>Uitgeversomschrijving:</i> ${esc(res.desc.slice(0, 900))}${res.desc.length > 900 ? "…" : ""}</p>`;
+  card.querySelector(".detail").innerHTML = html;
+}
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (tab){ current = tab.dataset.list; store.set("bk-tab", current); render(); window.scrollTo(0,0); return; }
+  const more = e.target.closest(".more");
+  if (more){ const c = more.closest(".book"); c.classList.toggle("open"); more.textContent = c.classList.contains("open") ? "Minder ▴" : "Meer ▾"; return; }
+  const sc = e.target.closest(".score");
+  if (sc && sc.dataset.info) alert(sc.dataset.info);
+});
+render();
+</script>
+</body>
+</html>
