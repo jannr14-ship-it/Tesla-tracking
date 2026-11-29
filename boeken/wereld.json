@@ -1,0 +1,26 @@
+{
+ "week": "lijst van 21 nov 2026",
+ "bron": "Publishers Weekly hardcover fiction (VS, Circana BookScan)",
+ "items": [
+  {"r": 1, "t": "A Court of Splintered Harmony", "a": "Sarah J. Maas", "isbn": "9781639739134", "genre": "Fantasy",
+   "b": "Het langverwachte zesde deel in de A Court of Thorns and Roses-reeks. Maas keert terug naar Prythian voor een nieuw, meeslepend avontuur in de wereld die wereldwijd miljoenen lezers veroverde."},
+  {"r": 2, "t": "Split Second: Thirty-Two Switcheroo", "a": "Janet Evanovich", "isbn": "9781668069707", "genre": "Misdaad / humor",
+   "b": "Premiejager Stephanie Plum moet voortvluchtige Greb Tusi vinden, terwijl een onzichtbare stalker haar steeds dreigender berichten stuurt. Met ontploffende auto's, knullige boeven en een beslissing die niet langer kan wachten."},
+  {"r": 3, "t": "All In", "a": "David Baldacci", "isbn": "9781668655931", "genre": "Thriller",
+   "b": "Een oorlogscorrespondent wordt in Manhattan neergeschoten en de inlichtingenanalist die ze zou ontmoeten verdwijnt. Travis Devine, de '6:20 Man', volgt het spoor tot in Australië en stuit op een machtige familiedynastie, Russische maffia en schimmige geheime diensten."},
+  {"r": 4, "t": "The Calamity Club", "a": "Kathryn Stockett", "isbn": "9781954118812", "genre": "Historische roman",
+   "b": "Oxford, Mississippi, 1933. Weesmeisje Meg, de eigenzinnige Birdie en de berooide Charlie vinden elkaar tijdens de Grote Depressie en smeden een gedurfd plan om hun lot in eigen hand te nemen. De nieuwe roman van de auteur van 'Een keukenmeidenroman'."},
+  {"r": 5, "t": "On the Cursed Day of Christmas", "a": "Caroline Peckham & Susanne Valenti", "isbn": "9781918335057", "genre": "Romantasy",
+   "b": "Kerstspecial van Zodiac Academy (deel 10), met 24 verzegelde hoofdstukken om als adventskalender te openen. Als elf vervloekte kerstballen breken, ontsnappen elf kwaadaardige geesten in het Paleis der Zielen."},
+  {"r": 6, "t": "The Witch", "a": "Freida McFadden", "isbn": "9781464249648", "genre": "Thriller / horror",
+   "b": "Zonder baan en woning trekt Julia in bij haar oma op het eeuwenoude familielandgoed Pemberton. 's Nachts stopt de klok om 3.41 uur en roept een stem om hulp. Julia ontdekt het verhaal van een vrouw die in 1692 als heks werd terechtgesteld."},
+  {"r": 7, "t": "The French Illusion", "a": "John Grisham", "isbn": "9780385550543", "genre": "Thriller",
+   "b": "Een pasgetrouwd stel wordt tijdens de huwelijksreis op het Franse platteland ontvoerd. FBI, CIA en de Franse inlichtingendienst zoeken samen naar antwoorden, en een jonge advocaat wordt ingezet als lokaas in een ingewikkelde CIA-operatie."},
+  {"r": 8, "t": "A Married Little Christmas", "a": "Abby Jimenez", "isbn": "9780349448992", "genre": "Romantiek",
+   "b": "Drie feelgoodverhalen uit het stadje Little Christmas: een rampzalig kerstdiner met een nepdate, een verloren weddenschap in een zombie-kerstmanpak en een huwelijk na drie dagen verkering. Inclusief recepten van de auteur."},
+  {"r": 9, "t": "The Hollow", "a": "Michael Connelly", "isbn": "9780316563857", "genre": "Misdaad",
+   "b": "Harry Bosch duikt in zijn eigen verleden: in het beruchte jeugdtehuis MacLaren werd zijn vriend 'Chops' vermoord in een verborgen ruimte onder de trap, 'the hollow'. Ruim een halve eeuw later wil Bosch de doofgepotte zaak alsnog oplossen."},
+  {"r": 10, "t": "The Gift", "a": "Freida McFadden", "isbn": "9781464249655", "genre": "Thriller (kort verhaal)",
+   "b": "Stella zit diep in de schulden en kan geen kerstcadeau voor haar man betalen. Dan doet de eigenaar van een pandjeshuis haar een voorstel. Een duister kerstverhaal naar 'The Gift of the Magi' van O. Henry, nu als gebonden uitgave."}
+ ]
+}
