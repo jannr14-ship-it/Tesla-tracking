@@ -13,6 +13,8 @@ Vereist: Python 3 + Pillow.
 """
 import base64, datetime, io, json, os, sys, tempfile, urllib.parse
 
+sys.dont_write_bytecode = True  # geen __pycache__ in toptien/ achterlaten
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "toptien"))
 import update  # noqa: E402  (toptien/update.py: get, save_img, bestseller)
